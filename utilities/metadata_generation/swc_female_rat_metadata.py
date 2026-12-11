@@ -8,11 +8,11 @@ placeholder until CCF translator supports spaces without a single age.
 
 import numpy as np
 import pandas as pd
+from importlib.resources import files
 
 VERSION = "1.0"
-metadata_path = (
-    r"../../brainglobe_ccf_translator/metadata/translation_metadata.csv"
-)
+metadata_path = files("brainglobe_ccf_translator") / "metadata" / "translation_metadata.csv"
+
 
 AGE = 80
 # Grid shape (ASR) and the voxel size each field is stored at.
