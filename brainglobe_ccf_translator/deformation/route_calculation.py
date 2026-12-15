@@ -18,8 +18,25 @@ def create_G(metadata):
 
 
 def find_path_through_nodes(G, nodes):
-    # Create a subgraph containing only the specified nodes
-    subgraph = steiner_tree(G, nodes, method="mehlhorn")
+    nodes = set(nodes)
+    if not nodes:
+        return []
+
+    missing = nodes - G.nodes
+    if missing:
+        raise nx.NodeNotFound(
+            f"Route nodes missing from graph: {sorted(missing)}"
+        )
+
+    start = next(iter(nodes))
+    if len(nodes) == 1:
+        return [start]
+
+    # The Steiner tree algorithm requires a connected graph.
+    component = nx.node_connected_component(G, start)
+    if not nodes <= component:
+        raise nx.NetworkXNoPath("Route nodes are in disconnected components")
+    subgraph = steiner_tree(G.subgraph(component), nodes, method="mehlhorn")
     # Find the shortest route through the nodes using TSP solver
     tsp_path = approx.traveling_salesman_problem(subgraph, cycle=False)
     # Convert the TSP path to the full path in the original graph
