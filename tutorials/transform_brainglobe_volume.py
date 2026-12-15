@@ -9,7 +9,7 @@ source_age = 56
 target_age = 56
 
 ccft_vol = brainglobe_ccf_translator.Volume(
-    values=atlas.reference,
+    values=atlas.template,
     space="princeton_mouse",
     voxel_size_micron=voxel_size_micron,
     segmentation_file=False,

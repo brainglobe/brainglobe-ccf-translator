@@ -3,7 +3,7 @@ from brainglobe_atlasapi import BrainGlobeAtlas
 
 import brainglobe_ccf_translator as ccft
 
-volume = BrainGlobeAtlas("demba_allen_seg_dev_mouse_p28_20um").reference
+volume = BrainGlobeAtlas("demba_allen_seg_dev_mouse_p28_20um").template
 # Create a ccft object
 # this can be done for either volumes or points
 # for volumes we would run the following

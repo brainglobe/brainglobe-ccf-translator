@@ -161,7 +161,7 @@ def validate_test_case(test_case_path, output_dir, recalculate=False):
         for j, plane in enumerate(planes):
             plot_point_in_volume(
                 axes[0, j],
-                source_atlas.reference,
+                source_atlas.template,
                 src_voxel,
                 plane,
                 f"Source: {source_space} P{source_age}",
@@ -172,7 +172,7 @@ def validate_test_case(test_case_path, output_dir, recalculate=False):
         for j, plane in enumerate(planes):
             plot_point_in_volume(
                 axes[1, j],
-                target_atlas.reference,
+                target_atlas.template,
                 exp_voxel,
                 plane,
                 f"Target: {target_space} P{target_age}",

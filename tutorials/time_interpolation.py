@@ -6,7 +6,7 @@ import brainglobe_ccf_translator as ccft
 my_ages = [4, 6, 9]
 ccft_vols = []
 for age in my_ages:
-    vol = BrainGlobeAtlas(f"demba_allen_seg_dev_mouse_p{age}_20um").reference
+    vol = BrainGlobeAtlas(f"demba_allen_seg_dev_mouse_p{age}_20um").template
     ccft_vol = ccft.Volume(
         values=vol, space="demba_dev_mouse", voxel_size_micron=20, age_PND=age
     )
