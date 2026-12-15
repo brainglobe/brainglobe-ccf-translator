@@ -143,7 +143,7 @@ def main():
             try:
                 # Create CCFT volume
                 ccft_vol = ccft.Volume(
-                    values=source_atlas.reference,
+                    values=source_atlas.template,
                     space=source_cfg["space"],
                     voxel_size_micron=source_cfg["res"],
                     age_PND=source_cfg["age"],
@@ -164,7 +164,7 @@ def main():
 
                 # Source
                 plot_mid_slice(
-                    source_atlas.reference,
+                    source_atlas.template,
                     f"Source: {source_cfg['name']}",
                     axes[0],
                 )
@@ -178,7 +178,7 @@ def main():
 
                 # Target (Ground Truth)
                 plot_mid_slice(
-                    target_atlas.reference,
+                    target_atlas.template,
                     f"Target Ground Truth: {target_cfg['name']}",
                     axes[2],
                 )
@@ -186,7 +186,7 @@ def main():
                 # Overlay
                 plot_overlay(
                     ccft_vol.values,
-                    target_atlas.reference,
+                    target_atlas.template,
                     ccft_vol.voxel_size_micron,
                     target_cfg["res"],
                     "Overlay",

@@ -42,7 +42,7 @@ ccft_vol.transform(target_space="demba_dev_mouse", target_age=target_age)
 young_projection = ccft_vol.values
 
 adult_vol = brainglobe_ccf_translator.Volume(
-    values=adult_atlas.reference,
+    values=adult_atlas.template,
     space=space_name,
     voxel_size_micron=voxel_size_micron,
     segmentation_file=False,
@@ -53,7 +53,7 @@ adult_vol.transform(target_space="demba_dev_mouse", target_age=source_age)
 demba_adult_template = adult_vol.values
 demba_young_template = BrainGlobeAtlas(
     f"demba_allen_seg_dev_mouse_p{target_age}_20um"
-).reference
+).template
 
 ccft_vol.save("../demo_data/p9_tracing.nii.gz")
 # and that's it. to plot your data see below

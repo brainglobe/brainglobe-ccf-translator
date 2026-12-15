@@ -12,7 +12,7 @@ def generate_test_data(
 ):
     """Generate downsampled test data from a BrainGlobe atlas."""
     test_atlas = BrainGlobeAtlas(atlas_name)
-    reference = zoom(test_atlas.reference, zoom_factor)
+    reference = zoom(test_atlas.template, zoom_factor)
 
     if include_annotation:
         annotation = zoom(test_atlas.annotation, zoom_factor, order=0)
